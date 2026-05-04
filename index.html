@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dritani Elektroauto – Elektricist Automotiv</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue-deep: #0a1628;
+      --blue-mid: #0d2447;
+      --blue-bright: #1565c0;
+      --blue-electric: #2196f3;
+      --blue-glow: #42a5f5;
+      --blue-light: #bbdefb;
+      --white: #ffffff;
+      --white-90: rgba(255,255,255,0.9);
+      --white-60: rgba(255,255,255,0.6);
+      --white-20: rgba(255,255,255,0.08);
+      --accent: #29b6f6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--blue-deep);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 70px;
+      background: rgba(10, 22, 40, 0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(33, 150, 243, 0.15);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo span {
+      color: var(--blue-electric);
+    }
+
+    .nav-logo svg {
+      width: 28px; height: 28px;
+      fill: var(--blue-electric);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white-90);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 100%;
+      height: 2px;
+      background: var(--blue-electric);
+      transition: right 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--blue-glow); }
+    .nav-links a:hover::after { right: 0; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 1100;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      background: rgba(10, 22, 40, 0.98);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      padding: 2rem;
+      gap: 1.5rem;
+      border-bottom: 1px solid rgba(33,150,243,0.2);
+      z-index: 999;
+      transform: translateY(-20px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .mobile-menu a {
+      color: var(--white-90);
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: color 0.3s;
+    }
+
+    .mobile-menu a:hover { color: var(--blue-electric); }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #three-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,22,40,0.25) 0%,
+        rgba(10,22,40,0.55) 60%,
+        rgba(10,22,40,1) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 1.5rem;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(33,150,243,0.15);
+      border: 1px solid rgba(33,150,243,0.4);
+      border-radius: 50px;
+      padding: 0.4rem 1.1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--blue-electric);
+      animation: pulse 2s infinite;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+
+    .hero-title span {
+      color: var(--blue-electric);
+      -webkit-text-stroke: 0;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: var(--white-60);
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.9s 0.2s ease both;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--blue-electric);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.2rem;
+      border-radius: 4px;
+      transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 30px rgba(33,150,243,0.35);
+      animation: fadeUp 0.9s 0.3s ease both;
+    }
+
+    .hero-cta:hover {
+      background: var(--blue-glow);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 40px rgba(33,150,243,0.55);
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 6rem 1.5rem; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue-electric);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-desc {
+      color: var(--white-60);
+      font-size: 1rem;
+      font-weight: 300;
+      max-width: 540px;
+      line-height: 1.8;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--blue-deep); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-box {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, rgba(13,36,71,1) 0%, rgba(21,101,192,0.2) 100%);
+      border: 1px solid rgba(33,150,243,0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(33,150,243,0.12) 0%, transparent 70%);
+    }
+
+    .about-icon-big {
+      font-size: 6rem;
+      opacity: 0.6;
+      filter: drop-shadow(0 0 30px rgba(33,150,243,0.6));
+    }
+
+    .about-corner {
+      position: absolute;
+      top: -16px; right: -16px;
+      width: 90px; height: 90px;
+      background: var(--blue-electric);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-align: center;
+      line-height: 1.3;
+      box-shadow: 0 0 30px rgba(33,150,243,0.5);
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .stat {
+      border-left: 2px solid var(--blue-electric);
+      padding-left: 1rem;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      color: var(--blue-electric);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--white-60);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.2rem;
+    }
+
+    /* ─── SERVICES ─── */
+    #services {
+      background: var(--blue-mid);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #services::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(33,150,243,0.07) 0%, transparent 70%);
+    }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(33,150,243,0.12);
+      border-radius: 8px;
+      padding: 2rem 1.8rem;
+      transition: border-color 0.3s, transform 0.3s, background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 100%;
+      height: 2px;
+      background: var(--blue-electric);
+      transition: right 0.4s ease;
+    }
+
+    .service-card:hover {
+      border-color: rgba(33,150,243,0.4);
+      background: rgba(33,150,243,0.05);
+      transform: translateY(-4px);
+    }
+
+    .service-card:hover::after { right: 0; }
+
+    .service-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+      display: block;
+      filter: drop-shadow(0 0 8px rgba(33,150,243,0.4));
+    }
+
+    .service-name {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+      color: var(--white);
+    }
+
+    .service-desc {
+      font-size: 0.875rem;
+      color: var(--white-60);
+      line-height: 1.7;
+    }
+
+    /* ─── REVIEW CTA ─── */
+    #review {
+      background: var(--blue-deep);
+      text-align: center;
+    }
+
+    .review-card {
+      background: linear-gradient(135deg, rgba(13,36,71,0.8) 0%, rgba(21,101,192,0.15) 100%);
+      border: 1px solid rgba(33,150,243,0.25);
+      border-radius: 12px;
+      padding: 4rem 2rem;
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .review-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(33,150,243,0.1) 0%, transparent 65%);
+    }
+
+    .review-stars {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 6px rgba(255,200,0,0.4));
+    }
+
+    .review-card .section-title { position: relative; z-index: 1; }
+    .review-card .section-desc { margin: 0.8rem auto 2rem; position: relative; z-index: 1; }
+
+    .review-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: transparent;
+      color: var(--blue-electric);
+      border: 2px solid var(--blue-electric);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      transition: all 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .review-btn:hover {
+      background: var(--blue-electric);
+      color: var(--white);
+      box-shadow: 0 0 30px rgba(33,150,243,0.4);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--blue-mid); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-items {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      border-radius: 8px;
+      background: rgba(33,150,243,0.12);
+      border: 1px solid rgba(33,150,243,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-electric);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item-value {
+      font-size: 0.95rem;
+      color: var(--white-90);
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    .hours-table tr { border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .hours-table tr:last-child { border: none; }
+
+    .hours-table td {
+      padding: 0.5rem 0;
+      font-size: 0.875rem;
+      color: var(--white-60);
+    }
+
+    .hours-table td:first-child {
+      color: var(--white-90);
+      font-weight: 500;
+      width: 45%;
+    }
+
+    .hours-open { color: var(--blue-glow) !important; font-size: 0.75rem; }
+    .hours-closed { color: rgba(255,100,100,0.7) !important; }
+
+    .hours-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(33,150,243,0.12);
+      border-radius: 8px;
+      padding: 2rem;
+    }
+
+    .hours-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--blue-deep);
+      border-top: 1px solid rgba(33,150,243,0.1);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.1em;
+      color: var(--white-60);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-logo span { color: var(--blue-electric); }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── WHATSAPP BUTTON ─── */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 9999;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fadeIn 1s 1.2s both;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.12) translateY(-3px);
+      box-shadow: 0 8px 30px rgba(37,211,102,0.65);
+    }
+
+    .whatsapp-btn svg {
+      width: 32px;
+      height: 32px;
+      fill: white;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about-visual { display: none; }
+
+      .services-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 700px) {
+      nav { padding: 0 1.2rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 4rem 1.2rem; }
+
+      .stats-row { gap: 1.5rem; flex-wrap: wrap; }
+
+      .hero-cta { font-size: 0.8rem; padding: 0.8rem 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M11 3L3 14h8l-1 7 9-11h-8l1-7z"/>
+    </svg>
+    Dritani <span>&nbsp;Elektroauto</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Rreth Nesh</a></li>
+    <li><a href="#services">Shërbime</a></li>
+    <li><a href="#review">Vlerëso</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" class="mobile-link">Rreth Nesh</a>
+  <a href="#services" class="mobile-link">Shërbime</a>
+  <a href="#review" class="mobile-link">Vlerëso</a>
+  <a href="#contact" class="mobile-link">Kontakt</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="three-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Elektricist i Certifikuar Automotiv · Shkodër</div>
+    <h1 class="hero-title">Dritani<br/><span>Elektroauto</span></h1>
+    <p class="hero-sub">Ekspert i sistemeve elektrike të automjeteve</p>
+    <a href="#contact" class="hero-cta">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.6 7.65a19.79 19.79 0 01-3.07-8.67A2 2 0 012.51 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-.86a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+      </svg>
+      Na Kontaktoni
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-box">
+          <div class="about-icon-big">⚡</div>
+          <div class="about-corner">5★<br/>Google</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="section-label">Rreth Nesh</p>
+        <h2 class="section-title">Ekspertizë në<br/>Sistemet Elektrike</h2>
+        <p class="section-desc">
+          Dritani Elektroauto është shërbimi i specializuar për diagnostikim dhe riparim të sistemeve elektrike të automjeteve në Shkodër. Me eksperiencë të gjerë në modele moderne, ofrojmë zgjidhje të shpejta dhe të besueshme.
+        </p>
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-num">5★</div>
+            <div class="stat-label">Rating Google</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Klientë të Kënaqur</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">6+</div>
+            <div class="stat-label">Ditë në Javë</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <div>
+        <p class="section-label">Shërbime</p>
+        <h2 class="section-title">Çfarë Ofrojmë</h2>
+      </div>
+      <p class="section-desc" style="max-width:320px;">Diagnostikim profesional dhe riparim i çdo problemi elektrik të automjetit tuaj.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">🔍</span>
+        <div class="service-name">Diagnostikim me Kompjuter</div>
+        <p class="service-desc">Lexim i kodeve të gabimit (OBD), analizë e plotë e sistemeve elektronike me pajisje profesionale.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🔋</span>
+        <div class="service-name">Sistemi i Baterisë & Alternatorit</div>
+        <p class="service-desc">Kontroll, riparim dhe zëvendësim i baterisë, alternatorit dhe marrerit të startimit.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">💡</span>
+        <div class="service-name">Ndriçim & Sinjalistika</div>
+        <p class="service-desc">Riparim i sistemit të dritat, sinjalizimit, fenerëve dhe kompletit të ndricimit interior/exterior.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🖥️</span>
+        <div class="service-name">Kabinat & Modulet ECU</div>
+        <p class="service-desc">Riparim dhe programim i kabinateve, ECU, moduleve të ndryshme elektronike të automjetit.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🌡️</span>
+        <div class="service-name">Sistemi i Ftohjes Elektrike</div>
+        <p class="service-desc">Diagnostikim i ventilatorëve elektrikë, sensorëve të temperaturës dhe sistemit të ftohjes.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🔧</span>
+        <div class="service-name">Kabllazhi & Qarqet</div>
+        <p class="service-desc">Riparim i dëmtimeve të kabllove, shkurtimeve elektrike dhe ndërtimit të qarqeve të reja.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOOGLE REVIEW CTA -->
+<section id="review">
+  <div class="container">
+    <div class="review-card reveal">
+      <div class="review-stars">⭐⭐⭐⭐⭐</div>
+      <h2 class="section-title">Na Vlerëso<br/>në Google</h2>
+      <p class="section-desc">Nëse jeni kënaqur me shërbimin tonë, lini një vlerësim. Mendimi juaj na ndihmon të rritemi dhe u shërben klientëve të tjerë.</p>
+      <a
+        href="https://search.google.com/local/writereview?placeid=ChIJb9HkJAoBThMRLr2HDimjey0"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="review-btn"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Lër një Vlerësim
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="section-label">Kontakt</p>
+        <h2 class="section-title">Na Gjeni<br/>Lehtësisht</h2>
+        <p class="section-desc">Jemi gati t'ju shërbejmë gjatë orëve të punës. Mos hezitoni të na kontaktoni.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Adresa</div>
+              <div class="contact-item-value">Bulevardi Zogu I<br/>Shkodër 4001, Shqipëri</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <div class="contact-item-label">Telefon / WhatsApp</div>
+              <div class="contact-item-value">
+                <a href="https://wa.me/355672065088" style="color:var(--blue-glow);text-decoration:none;">+355 67 206 5088</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🗺️</div>
+            <div>
+              <div class="contact-item-label">Google Maps</div>
+              <div class="contact-item-value">
+                <a href="https://maps.app.goo.gl/1S3noG6L9XtCmd1T9" target="_blank" style="color:var(--blue-glow);text-decoration:none;">Shiko në Hartë →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hours-card reveal">
+        <div class="hours-title">Orari i Punës</div>
+        <p style="font-size:0.75rem;color:var(--white-60);margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.1em;">Javë / Ditë</p>
+        <table class="hours-table">
+          <tr><td>E Hënë</td><td class="hours-open">08:00 – 15:00</td></tr>
+          <tr><td>E Martë</td><td class="hours-open">08:00 – 15:00</td></tr>
+          <tr><td>E Mërkurë</td><td class="hours-open">08:00 – 15:00</td></tr>
+          <tr><td>E Enjte</td><td class="hours-open">08:00 – 15:00</td></tr>
+          <tr><td>E Premte</td><td class="hours-open">08:00 – 15:00</td></tr>
+          <tr><td>E Shtunë</td><td class="hours-open">08:00 – 15:00</td></tr>
+          <tr><td>E Diel</td><td class="hours-closed">Mbyllur</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Dritani <span>Elektroauto</span></div>
+  <p class="footer-copy">© 2025 Dritani Elektroauto · Shkodër, Shqipëri · Të gjitha të drejtat e rezervuara</p>
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+<a
+  href="https://wa.me/355672065088"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="whatsapp-btn"
+  aria-label="Na kontaktoni në WhatsApp"
+>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  // ─── THREE.JS SCENE ───
+  const canvas = document.getElementById('three-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.set(0, 0, 5);
+
+  // Particles
+  const particleCount = 1800;
+  const positions = new Float32Array(particleCount * 3);
+  const colors = new Float32Array(particleCount * 3);
+
+  for (let i = 0; i < particleCount; i++) {
+    const i3 = i * 3;
+    positions[i3]     = (Math.random() - 0.5) * 22;
+    positions[i3 + 1] = (Math.random() - 0.5) * 14;
+    positions[i3 + 2] = (Math.random() - 0.5) * 10 - 2;
+
+    const t = Math.random();
+    if (t < 0.5) {
+      colors[i3]     = 0.13;
+      colors[i3 + 1] = 0.59;
+      colors[i3 + 2] = 0.95;
+    } else if (t < 0.8) {
+      colors[i3]     = 0.26;
+      colors[i3 + 1] = 0.65;
+      colors[i3 + 2] = 0.96;
+    } else {
+      colors[i3] = colors[i3+1] = colors[i3+2] = 0.8;
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+  const mat = new THREE.PointsMaterial({
+    size: 0.04,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.75,
+    sizeAttenuation: true
+  });
+
+  const particles = new THREE.Points(geo, mat);
+  scene.add(particles);
+
+  // Glowing torus rings
+  const ringGroup = new THREE.Group();
+  for (let i = 0; i < 3; i++) {
+    const r = new THREE.TorusGeometry(1.2 + i * 0.9, 0.008, 8, 120);
+    const m = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(0x2196f3),
+      transparent: true,
+      opacity: 0.08 - i * 0.02
+    });
+    const mesh = new THREE.Mesh(r, m);
+    mesh.rotation.x = Math.random() * Math.PI;
+    mesh.rotation.y = Math.random() * Math.PI;
+    ringGroup.add(mesh);
+  }
+  ringGroup.position.z = -2;
+  scene.add(ringGroup);
+
+  // Grid plane
+  const gridHelper = new THREE.GridHelper(30, 40, 0x1565c0, 0x0d2447);
+  gridHelper.position.y = -3.5;
+  gridHelper.position.z = -3;
+  gridHelper.rotation.x = Math.PI * 0.06;
+  scene.add(gridHelper);
+
+  // Ambient light
+  scene.add(new THREE.AmbientLight(0x2196f3, 0.3));
+
+  let mouseX = 0, mouseY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = (e.clientX / window.innerWidth - 0.5) * 0.4;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 0.2;
+  });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  let t = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    t += 0.008;
+
+    particles.rotation.y = t * 0.04 + mouseX * 0.3;
+    particles.rotation.x = mouseY * 0.2;
+
+    ringGroup.rotation.x += 0.002;
+    ringGroup.rotation.y += 0.003;
+    ringGroup.rotation.z += 0.001;
+
+    gridHelper.position.z = -3 + Math.sin(t * 0.3) * 0.3;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  // ─── HAMBURGER MENU ───
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // ─── SCROLL REVEAL ───
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ─── NAVBAR SCROLL ───
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(10,22,40,0.97)'
+      : 'rgba(10,22,40,0.85)';
+  });
+</script>
+</body>
+</html>
